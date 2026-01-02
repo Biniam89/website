@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ instance|default:'New' }}{% endblock %}
+
+{% block content %}
+  <h2>{% if instance %}Edit{% else %}Add{% endif %} {{ model|title }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn mc-btn" type="submit">Save</button>
+    <a class="btn mc-btn-outline" href="{% url 'staff_list' model %}">Cancel</a>
+  </form>
+{% endblock %}

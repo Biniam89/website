@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<div class="py-3">
+  <h2>Staff Panel</h2>
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Articles</h5>
+        <p class="display-6">{{ counts.articles }}</p>
+        <a class="btn mc-btn" href="{% url 'staff_list' 'articles' %}">Manage</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Categories</h5>
+        <p class="display-6">{{ counts.categories }}</p>
+        <a class="btn mc-btn" href="{% url 'staff_list' 'categories' %}">Manage</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Comments</h5>
+        <p class="display-6">{{ counts.comments }}</p>
+        <a class="btn mc-btn" href="{% url 'staff_list' 'comments' %}">Manage</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Contacts</h5>
+        <p class="display-6">{{ counts.contacts }}</p>
+        <a class="btn mc-btn" href="{% url 'staff_list' 'contacts' %}">Manage</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Manchester City | News{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">TODAY ON MANCITY.COM</h2>
+
+  <div class="row">
+      {% for article in articles %}
+      <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+              <img src="{{ article.image.url }}" class="card-img-top" height="200">
+              <div class="card-body">
+                  <span class="badge badge-mc">{{ article.category.name }}</span>
+                  <h5 class="mt-2">{{ article.title }}</h5>
+                  <p>{{ article.content|truncatewords:15 }}</p>
+                  <a href="{% url 'detail_url' article.pk %}" class="btn mc-btn btn-sm">Read More</a>
+              </div>
+          </div>
+      </div>
+      {% endfor %}
+  </div>
+    </div>
+
+    <hr />
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <h3>Contact Us</h3>
+
+            {% if contact_success %}
+                <div class="alert alert-success" role="alert">Thank you — your message was submitted.</div>
+            {% endif %}
+
+            <form method="post" action="{% url 'home_url' %}">
+                {% csrf_token %}
+
+                {% if contact_form.non_field_errors %}
+                    <div class="alert alert-danger">{{ contact_form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_name" class="form-label">Name</label>
+                        {{ contact_form.name }}
+                        {% if contact_form.name.errors %}
+                            <div class="text-danger small">{{ contact_form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_email" class="form-label">Email</label>
+                        {{ contact_form.email }}
+                        {% if contact_form.email.errors %}
+                            <div class="text-danger small">{{ contact_form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_subject" class="form-label">Subject</label>
+                    {{ contact_form.subject }}
+                    {% if contact_form.subject.errors %}
+                        <div class="text-danger small">{{ contact_form.subject.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_message" class="form-label">Message</label>
+                    {{ contact_form.message }}
+                    {% if contact_form.message.errors %}
+                        <div class="text-danger small">{{ contact_form.message.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn mc-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

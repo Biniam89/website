@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage {{ title }}{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Manage {{ title }}</h2>
+    <div>
+      <a class="btn mc-btn" href="{% url 'staff_add' model %}">Add New</a>
+      <a class="btn mc-btn-outline" href="{% url 'staff_dashboard' %}">Dashboard</a>
+    </div>
+  </div>
+
+  <div class="row">
+    {% for item in items %}
+      <div class="col-md-6 mb-3">
+        <div class="card p-3">
+          <div>
+            {% if model == 'articles' %}
+              <h5>{{ item.title }}</h5>
+              <div class="small text-muted">{{ item.category.name }} — {{ item.published_at }}</div>
+            {% elif model == 'categories' %}
+              <h5>{{ item.name }}</h5>
+            {% elif model == 'comments' %}
+              <h6>{{ item.name }} on <strong>{{ item.article.title }}</strong></h6>
+              <div class="small text-muted">{{ item.created_at }} — approved: {{ item.approved }}</div>
+              <p>{{ item.body|truncatewords:20 }}</p>
+            {% else %}
+              <h6>{{ item.name }} &lt;{{ item.email }}&gt;</h6>
+              <div class="small text-muted">{{ item.created_at }} — handled: {{ item.handled }}</div>
+              <p>{{ item.subject }}</p>
+            {% endif %}
+          </div>
+          <div class="mt-2">
+            <a class="btn mc-btn btn-sm" href="{% url 'staff_edit' model item.pk %}">Edit</a>
+            <a class="btn mc-btn-outline btn-sm" href="{% url 'staff_delete' model item.pk %}">Delete</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12"><p>No items found.</p></div>
+    {% endfor %}
+  </div>
+
+{% endblock %}

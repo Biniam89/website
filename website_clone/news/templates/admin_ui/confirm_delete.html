@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete {{ model }}{% endblock %}
+
+{% block content %}
+  <h3>Delete Confirmation</h3>
+  <p>Are you sure you want to delete: {{ obj }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a class="btn mc-btn-outline" href="{% url 'staff_list' model %}">Cancel</a>
+  </form>
+{% endblock %}
